@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You ❤️</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background-color: #fff0f3;
+            font-family: 'Georgia', serif;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        /* Floating hearts background animation */
+        .bg-heart {
+            position: absolute;
+            color: rgba(255, 77, 109, 0.2);
+            font-size: 20px;
+            user-select: none;
+            z-index: -1;
+            animation: float 10s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        #proposal-page, #success-page {
+            width: 90%;
+            max-width: 500px;
+            padding: 20px;
+        }
+
+        h1 { 
+            color: #ff4d6d; 
+            font-size: 3rem; 
+            margin-bottom: 40px;
+            line-height: 1.2;
+        }
+
+        #yes-button {
+            padding: 20px 70px;
+            font-size: 2rem;
+            background-color: #ff4d6d;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+            font-weight: bold;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        #yes-button:hover {
+            transform: scale(1.1);
+            background-color: #ff758f;
+        }
+
+        #success-page {
+            display: none;
+            animation: fadeIn 1.2s ease-in-out;
+        }
+
+        .custom-message { 
+            color: #590d22; 
+            font-size: 2.5rem; 
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .big-hearts {
+            font-size: 5rem;
+            display: block;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <div id="proposal-page">
+        <h1>Will you be my valentine?</h1>
+        <button id="yes-button">YES! ❤️</button>
+    </div>
+
+    <div id="success-page">
+        <span class="big-hearts">❤️❤️❤️</span>
+        <p class="custom-message">ur my forever</p>
+        <span class="big-hearts">❤️❤️❤️</span>
+    </div>
+
+    <script>
+        // Create floating hearts background
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('bg-heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 5 + 5 + 's';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 10000);
+        }
+        setInterval(createHeart, 300);
+
+        const yesBtn = document.getElementById('yes-button');
+        const proposalPage = document.getElementById('proposal-page');
+        const successPage = document.getElementById('success-page');
+
+        yesBtn.addEventListener('click', () => {
+            proposalPage.classList.add('hidden');
+            successPage.style.display = 'block';
+
+            // Heart Confetti Explosion
+            var end = Date.now() + (15 * 1000);
+            var colors = ['#ff4d6d', '#ff758f', '#ff85a1', '#fbb1bd'];
+
+            (function frame() {
+              confetti({
+                particleCount: 3,
+                angle: 60,
+                spread: 55,
+                origin: { x: 0, y: 0.6 },
+                colors: colors
+              });
+              confetti({
+                particleCount: 3,
+                angle: 120,
+                spread: 55,
+                origin: { x: 1, y: 0.6 },
+                colors: colors
+              });
+
+              if (Date.now() < end) {
+                requestAnimationFrame(frame);
+              }
+            }());
+        });
+    </script>
+</body>
+</html>
